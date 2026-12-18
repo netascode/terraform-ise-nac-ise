@@ -792,7 +792,7 @@ da_policy_elements_tacacs_command_sets:
 
 da_policy_elements_tacacs_command_sets_commands:
   grant: enum('PERMIT', 'DENY', 'DENY_ALWAYS', required=False)
-  command: regex('^[\w\d_*]+$')
+  command: regex('^[\w\d_*.]+$')
   arguments: str(required=False)
 
 da_policy_sets:

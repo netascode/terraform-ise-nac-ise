@@ -2,6 +2,7 @@
 
 - Fix the name and `root_group` of a network device group whose `path` starts with a custom root group that has its own type (e.g. `path: All Device Groups#Core` with `All Device Groups` under `path: Device Group`), which were built as `All Device Groups#All Device Groups#Core#...` instead of `Device Group#All Device Groups#Core#...`, so network device and TrustSec references to such groups now match
 - Fix `terraform plan` failure and perpetual drift when an authorization rule mixes an `EndPointPolicy` condition with other condition types, and extend `EndPointPolicy` profiler-profile resolution to all condition nesting levels [link](https://github.com/netascode/terraform-ise-nac-ise/issues/96)
+- Add support for SXP VPNs (SGT domains) with the `trust_sec.sxp_vpns` data model key
 
 ## 1.1.0
 

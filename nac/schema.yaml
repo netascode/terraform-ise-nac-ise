@@ -603,6 +603,8 @@ na_policy_elements_allowed_protocols_eap_fast:
   use_pacs_machine_pac_ttl: int(min=1, max=10000, required=False)
   use_pacs_machine_pac_ttl_units: enum('SECONDS', 'MINUTES', 'HOURS', 'DAYS', 'WEEKS', required=False)
   use_pacs_stateless_session_resume: bool(required=False)
+  use_pacs_authorization_pac_ttl: int(min=1, required=False)
+  use_pacs_authorization_pac_ttl_units: enum('SECONDS', 'MINUTES', 'HOURS', 'DAYS', 'WEEKS', required=False)
   enable_eap_chaining: bool(required=False)
 
 na_policy_elements_allowed_protocols_peap:

@@ -184,33 +184,33 @@ im_endpoint_custom_attributes:
   type: enum('Boolean', 'Date', 'Float', 'IP', 'Int', 'Long', 'String')
 
 im_endpoint_identity_groups:
-  name: regex('^[\w\d_\-\.]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
   parent_group: str(required=False)
   children: list(include('im_endpoint_identity_groups_children'), required=False, primary_key='name')
 
 im_endpoint_identity_groups_children:
-  name: regex('^[\w\d_\-\. ]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
   children: list(include('im_endpoint_identity_groups_children_children'), required=False, primary_key='name')
 
 im_endpoint_identity_groups_children_children:
-  name: regex('^[\w\d_\-\. ]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
   children: list(include('im_endpoint_identity_groups_children_children_children'), required=False, primary_key='name')
 
 im_endpoint_identity_groups_children_children_children:
-  name: regex('^[\w\d_\-\. ]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
   children: list(include('im_endpoint_identity_groups_children_children_children_children'), required=False, primary_key='name')
 
 im_endpoint_identity_groups_children_children_children_children:
-  name: regex('^[\w\d_\-\. ]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
   children: list(include('im_endpoint_identity_groups_children_children_children_children_children'), required=False, primary_key='name')
 
 im_endpoint_identity_groups_children_children_children_children_children:
-  name: regex('^[\w\d_\-\. ]+$')
+  name: regex('^[A-Za-z0-9_\-]{1,150}$')
   description: str(required=False)
 
 im_user_identity_groups:

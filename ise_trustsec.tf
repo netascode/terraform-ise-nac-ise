@@ -102,6 +102,13 @@ data "ise_network_device" "network_device" {
   name = each.value
 }
 
+# The "default" SXP VPN (SGT domain) is built into ISE and cannot be created.
+resource "ise_sxp_vpn" "sxp_vpn" {
+  for_each = { for vpn in try(local.ise.trust_sec.sxp_vpns, []) : vpn.name => vpn if vpn.name != "default" }
+
+  sxp_vpn_name = each.key
+}
+
 resource "ise_trustsec_ip_to_sgt_mapping_group" "trustsec_ip_to_sgt_mapping_group" {
   for_each = { for group in try(local.ise.trust_sec.ip_sgt_mapping_groups, []) : group.name => group }
 
